@@ -267,6 +267,17 @@ tbody th {
   opacity: 0.6;
 }
 
+button.ics {
+  margin-top: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+button.ics:hover {
+  color: var(--gold);
+}
+
 td {
   min-width: 96px;
   height: 92px;
