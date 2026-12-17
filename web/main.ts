@@ -1,5 +1,5 @@
 import { cafe } from "../src/examples";
-import { toCsv } from "../src/export";
+import { toCsv, toIcs } from "../src/export";
 import { DAYS, type Problem } from "../src/model";
 import { solve, type Schedule } from "../src/solver";
 
@@ -12,6 +12,19 @@ const run = $<HTMLSelectElement>("run");
 const fair = $<HTMLInputElement>("fair");
 const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 const short = (time: string) => time.replace(":00", "");
+
+/** The coming Monday (or today, if it is Monday), as YYYY-MM-DD, for calendar exports. */
+function nextMonday(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + ((8 - d.getDay()) % 7));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function download(name: string, type: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  el("a", { href: url, download: name }).click();
+  URL.revokeObjectURL(url);
+}
 
 function problem(): Problem {
   const p = structuredClone(base);
@@ -65,6 +78,11 @@ function render(): void {
       el("div", { class: "roles" }, ...e.roles.map((r) => el("span", { class: "role", style: `--c:${ROLE_COLORS[r]}` }, r))),
       el("div", { class: "hours" }, bar, el("b", { class: summary.underMinHours ? "short" : "" }, `${summary.hours}h`)),
     );
+    if (summary.shifts > 0) {
+      const ics = el("button", { type: "button", class: "ics", title: `Download ${e.name}'s shifts for the week of ${nextMonday()} as a calendar file` }, "Add to calendar");
+      ics.addEventListener("click", () => download(`${e.id}-shifts.ics`, "text/calendar", toIcs(p, schedule, e.id, nextMonday())));
+      who.append(ics);
+    }
     const cells = DAYS.map((_, day) => {
       const key = `${e.id}:${day}`;
       const canWork = original.availability.some((w) => w.day === day);
@@ -128,11 +146,7 @@ function render(): void {
 }
 
 $("csv").addEventListener("click", () => {
-  if (!last) return;
-  const url = URL.createObjectURL(new Blob([toCsv(last.problem, last.schedule)], { type: "text/csv" }));
-  const link = el("a", { href: url, download: "rota.csv" });
-  link.click();
-  URL.revokeObjectURL(url);
+  if (last) download("rota.csv", "text/csv", toCsv(last.problem, last.schedule));
 });
 $("reset").addEventListener("click", () => {
   off.clear();
