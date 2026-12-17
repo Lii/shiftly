@@ -1,0 +1,20 @@
+{
+  "name": "shiftly",
+  "version": "0.1.0",
+  "description": "Builds a week's staff rota: covers every shift without breaking labour rules, keeps wages down, shares hours fairly, and explains anything it cannot cover",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "solve": "node --import tsx scripts/solve.ts",
+    "dev": "vite web",
+    "build": "tsc --noEmit && vite build web",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0"
+  }
+}
