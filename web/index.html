@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>shiftly: a week's rota in milliseconds</title>
+    <meta name="description" content="A staff scheduling solver that covers every shift without breaking labour rules, keeps wages down, shares hours fairly, and explains anything it cannot cover." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>shiftly</h1>
+        <p>A week's rota for a small café, built by a solver that never breaks a labour rule. Click any day in someone's row to give them the day off and watch the schedule rebuild itself.</p>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </header>
+
+    <section class="controls" aria-label="Rules">
+      <label>Minimum rest between shifts
+        <select id="rest">
+          <option value="8">8 hours</option>
+          <option value="10" selected>10 hours</option>
+          <option value="11">11 hours</option>
+          <option value="12">12 hours</option>
+        </select>
+      </label>
+      <label>Most days in a row
+        <select id="run">
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6" selected>6</option>
+          <option value="7">7</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="fair" checked /> Share hours fairly</label>
+      <div class="buttons">
+        <button id="reset" type="button">Reset</button>
+        <button id="csv" type="button" class="primary">Download CSV</button>
+      </div>
+    </section>
+
+    <main>
+      <div class="table-wrap">
+        <table id="rota" aria-label="Rota"></table>
+      </div>
+      <aside id="gaps" aria-live="polite"></aside>
+    </main>
+
+    <footer>
+      <p>Greedy construction, then simulated annealing with five kinds of move, then a hill climb. Checked against brute force on thousands of small problems. <a href="https://github.com/Lii/shiftly">Source on GitHub</a>.</p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
